@@ -4,7 +4,8 @@
 // loads offline. This program hands it in: it copies game/ and screenshots/ from beside this
 // file to /output and writes /output/dossier.json with buildDossier from the vendored
 // make.fun library. EMBERFALL is a top-down survival game: gather wood, stone and berries by
-// day, craft nine builds and tools, and hold your campfire against wolf packs through a
+// day, craft 9 builds and tools, buy 8 upgrades, and hold your campfire against wolf packs
+// (Blood Moon surges on Nights 7 and 14, wild boars rooting in the groves) through a
 // 14-night campaign with objectives, stars, a gold wallet and an upgrade shop.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
