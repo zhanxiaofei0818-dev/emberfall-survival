@@ -11,61 +11,61 @@ function panel(ctx, x, y, w, h) {
   ctx.strokeStyle = EDGE; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, h);
 }
 function bar(ctx, x, y, w, label, value, max, color) {
-  ctx.fillStyle = '#10141c'; ctx.fillRect(x, y, w, 17);
-  ctx.fillStyle = color; ctx.fillRect(x + 1, y + 1, (w - 2) * Math.max(0, value) / max, 15);
-  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'left';
-  ctx.fillText(`${label} ${Math.ceil(value)}`, x + 6, y + 13);
+  ctx.fillStyle = '#10141c'; ctx.fillRect(x, y, w, 20);
+  ctx.fillStyle = color; ctx.fillRect(x + 1, y + 1, (w - 2) * Math.max(0, value) / max, 18);
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'left';
+  ctx.fillText(`${label} ${Math.ceil(value)}`, x + 7, y + 15);
 }
 export function drawHUD(G) {
   const { ctx } = G, p = G.player;
   // Title bar + clock
-  panel(ctx, 12, 10, 430, 66);
-  ctx.fillStyle = '#ffd977'; ctx.font = 'bold 23px system-ui'; ctx.textAlign = 'left';
-  ctx.fillText('EMBERFALL — 14 Nights', 24, 38);
-  ctx.fillStyle = TEXT; ctx.font = '12px system-ui';
-  ctx.fillText('9 builds & tools · gather · craft · hold the fire', 24, 58);
+  panel(ctx, 12, 10, 452, 74);
+  ctx.fillStyle = '#ffd977'; ctx.font = 'bold 27px system-ui'; ctx.textAlign = 'left';
+  ctx.fillText('EMBERFALL — 14 Nights', 24, 41);
+  ctx.fillStyle = '#ffe9a8'; ctx.font = 'bold 14px system-ui';
+  ctx.fillText('9 crafts · 8 upgrades · Blood Moon Nights 7 & 14', 24, 64);
   const clock = clockLabel(G);
-  panel(ctx, 456, 10, 210, 66);
-  ctx.fillStyle = G.clock.isNight ? '#9fc4ff' : '#ffe9a8'; ctx.font = 'bold 20px system-ui';
-  ctx.fillText(G.clock.isNight ? '☾ ' + clock.phase : '☀ ' + clock.phase, 468, 38);
-  ctx.fillStyle = TEXT; ctx.font = '12px system-ui'; ctx.fillText(clock.detail, 468, 58);
-  ctx.fillStyle = '#3a4356'; ctx.fillRect(468, 63, 186, 6);
-  ctx.fillStyle = G.clock.isNight ? '#7fa8e0' : '#ffd23e'; ctx.fillRect(468, 63, 186 * clock.frac, 6);
+  panel(ctx, 478, 10, 212, 74);
+  ctx.fillStyle = G.clock.isNight ? '#9fc4ff' : '#ffe9a8'; ctx.font = 'bold 23px system-ui';
+  ctx.fillText(G.clock.isNight ? '☾ ' + clock.phase : '☀ ' + clock.phase, 490, 41);
+  ctx.fillStyle = TEXT; ctx.font = 'bold 13px system-ui'; ctx.fillText(clock.detail, 490, 62);
+  ctx.fillStyle = '#3a4356'; ctx.fillRect(490, 68, 188, 7);
+  ctx.fillStyle = G.clock.isNight ? '#7fa8e0' : '#ffd23e'; ctx.fillRect(490, 68, 188 * clock.frac, 7);
   // Gold + stars
-  panel(ctx, 680, 10, 196, 66);
-  ctx.fillStyle = '#ffd23e'; ctx.font = 'bold 20px system-ui';
-  ctx.fillText(`◆ ${G.campaign.gold} GOLD`, 692, 38);
-  ctx.fillStyle = TEXT; ctx.font = '12px system-ui';
-  ctx.fillText(`★ ${totalStars(G)} / 42 stars · Kills ${G.stats.kills}`, 692, 58);
+  panel(ctx, 704, 10, 196, 74);
+  ctx.fillStyle = '#ffd23e'; ctx.font = 'bold 23px system-ui';
+  ctx.fillText(`◆ ${G.campaign.gold} GOLD`, 716, 41);
+  ctx.fillStyle = TEXT; ctx.font = 'bold 13px system-ui';
+  ctx.fillText(`★ ${totalStars(G)} / 42 stars · Kills ${G.stats.kills}`, 716, 62);
   drawMinimap(G);
   // Four needs
-  panel(ctx, 12, 88, 232, 122);
-  ctx.fillStyle = '#ffd977'; ctx.font = 'bold 13px system-ui'; ctx.fillText('SURVIVOR', 24, 108);
-  bar(ctx, 24, 116, 208, 'Health', p.hp, p.maxHp, '#e04848');
-  bar(ctx, 24, 137, 208, 'Hunger', p.hunger, 100, '#e08a3c');
-  bar(ctx, 24, 158, 208, 'Thirst', p.thirst, 100, '#3c9ae0');
-  bar(ctx, 24, 179, 208, 'Warmth', p.warmth, 100, '#e0c93c');
+  panel(ctx, 12, 94, 252, 138);
+  ctx.fillStyle = '#ffd977'; ctx.font = 'bold 15px system-ui'; ctx.fillText('SURVIVOR', 24, 116);
+  bar(ctx, 24, 124, 228, 'Health', p.hp, p.maxHp, '#e04848');
+  bar(ctx, 24, 148, 228, 'Hunger', p.hunger, 100, '#e08a3c');
+  bar(ctx, 24, 172, 228, 'Thirst', p.thirst, 100, '#3c9ae0');
+  bar(ctx, 24, 196, 228, 'Warmth', p.warmth, 100, '#e0c93c');
   // Quest tracker
   const { obj, have, done } = objectiveProgress(G);
-  panel(ctx, 12, 222, 300, 86);
-  ctx.fillStyle = '#ffd977'; ctx.font = 'bold 13px system-ui';
-  ctx.fillText(`DAY ${G.campaign.day} OBJECTIVE`, 24, 244);
-  ctx.fillStyle = done ? '#8be07a' : TEXT; ctx.font = 'bold 15px system-ui';
-  ctx.fillText(`${obj.text}  (${have}/${obj.need})`, 24, 266);
-  ctx.fillStyle = MUTED; ctx.font = '12px system-ui';
-  ctx.fillText(done ? `Complete! +${obj.reward} gold at dawn` : `Reward +${obj.reward} gold · survive the night`, 24, 286);
-  ctx.fillStyle = '#3a4356'; ctx.fillRect(24, 293, 276, 7);
-  ctx.fillStyle = done ? '#8be07a' : '#ffd23e'; ctx.fillRect(24, 293, 276 * have / obj.need, 7);
+  panel(ctx, 12, 242, 330, 96);
+  ctx.fillStyle = '#ffd977'; ctx.font = 'bold 15px system-ui';
+  ctx.fillText(`DAY ${G.campaign.day} OBJECTIVE`, 24, 266);
+  ctx.fillStyle = done ? '#8be07a' : TEXT; ctx.font = 'bold 17px system-ui';
+  ctx.fillText(`${obj.text}  (${have}/${obj.need})`, 24, 290);
+  ctx.fillStyle = MUTED; ctx.font = 'bold 13px system-ui';
+  ctx.fillText(done ? `Complete! +${obj.reward} gold at dawn` : `Reward +${obj.reward} gold · survive the night`, 24, 311);
+  ctx.fillStyle = '#3a4356'; ctx.fillRect(24, 319, 306, 8);
+  ctx.fillStyle = done ? '#8be07a' : '#ffd23e'; ctx.fillRect(24, 319, 306 * have / obj.need, 8);
   drawHotbar(G);
   drawBuildBar(G);
   drawContextHint(G);
-  ctx.fillStyle = 'rgba(245,234,210,0.85)'; ctx.font = '12px system-ui'; ctx.textAlign = 'right';
+  ctx.fillStyle = 'rgba(245,234,210,0.9)'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'right';
   ctx.fillText('WASD move · E harvest · Click attack · Q build · B shop · H help', G.W - 14, G.H - 12);
   if (G.screen === 'play' && G.toast && G.toastT > 0) {
-    ctx.font = 'bold 17px system-ui'; ctx.textAlign = 'center';
-    const w = ctx.measureText(G.toast).width + 36;
-    panel(ctx, G.W / 2 - w / 2, 92, w, 36);
-    ctx.fillStyle = '#ffe9a8'; ctx.fillText(G.toast, G.W / 2, 116);
+    ctx.font = 'bold 20px system-ui'; ctx.textAlign = 'center';
+    const w = ctx.measureText(G.toast).width + 44;
+    panel(ctx, G.W / 2 - w / 2, 96, w, 42);
+    ctx.fillStyle = '#ffe9a8'; ctx.fillText(G.toast, G.W / 2, 124);
   }
 }
 function drawMinimap(G) {
@@ -92,17 +92,17 @@ function drawHotbar(G) {
   const slotW = 74, totalW = items.length * slotW + 16;
   const x = G.W / 2 - totalW / 2, y = G.H - 104;
   panel(ctx, x, y, totalW, 84);
-  ctx.fillStyle = '#ffd977'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'left';
-  ctx.fillText('INVENTORY — F eat/drink · C cook', x + 10, y + 16);
+  ctx.fillStyle = '#ffd977'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'left';
+  ctx.fillText('INVENTORY — F eat/drink · C cook', x + 10, y + 17);
   items.forEach((item, i) => {
     const sx = x + 8 + i * slotW, sy = y + 22;
     const owned = item === 'axe' || item === 'spear' ? p.tools[item] : (p.inv[item] || 0) > 0;
     ctx.fillStyle = owned ? '#2a3347' : '#171c26'; ctx.fillRect(sx, sy, slotW - 6, 54);
     ctx.strokeStyle = owned ? EDGE : '#3a4356'; ctx.strokeRect(sx, sy, slotW - 6, 54);
     drawItemIcon(ctx, item, sx + (slotW - 6) / 2, sy + 20);
-    ctx.fillStyle = TEXT; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center';
+    ctx.fillStyle = TEXT; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
     ctx.fillText(ITEM_LABELS[item], sx + (slotW - 6) / 2, sy + 40);
-    ctx.fillStyle = '#ffd977'; ctx.font = 'bold 13px system-ui';
+    ctx.fillStyle = '#ffd977'; ctx.font = 'bold 16px system-ui';
     const count = item === 'axe' || item === 'spear' ? (p.tools[item] ? '✓' : '—') : (p.inv[item] || 0);
     ctx.fillText(String(count), sx + (slotW - 6) / 2, sy + 53);
   });
@@ -123,14 +123,14 @@ function drawBuildBar(G) {
   const { ctx } = G;
   const x = 12, y = G.H - 196;
   panel(ctx, x, y, 300, 176);
-  ctx.fillStyle = '#ffd977'; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'left';
-  ctx.fillText('CRAFT & BUILD — keys 1-9', x + 12, y + 22);
+  ctx.fillStyle = '#ffd977'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'left';
+  ctx.fillText('CRAFT & BUILD — 9 crafts · keys 1-9', x + 12, y + 22);
   CRAFTS.forEach((c, i) => {
     const rowY = y + 32 + i * 16;
     const ok = canAfford(G, c);
     const sel = G.buildSel === c.id;
     if (sel) { ctx.fillStyle = 'rgba(255,217,119,0.18)'; ctx.fillRect(x + 6, rowY - 11, 288, 15); }
-    ctx.fillStyle = ok ? TEXT : MUTED; ctx.font = '12px system-ui';
+    ctx.fillStyle = ok ? TEXT : MUTED; ctx.font = 'bold 12px system-ui';
     ctx.fillText(`${i + 1}. ${c.name} (${costText(c)})`, x + 12, rowY);
   });
   ctx.fillStyle = MUTED; ctx.font = '11px system-ui';
@@ -154,30 +154,30 @@ export function drawShop(G) {
   ctx.fillStyle = 'rgba(6,8,14,0.72)'; ctx.fillRect(0, 0, G.W, G.H);
   const x = G.W / 2 - 330, y = 70, w = 660, h = 600;
   panel(ctx, x, y, w, h);
-  ctx.fillStyle = '#ffd977'; ctx.font = 'bold 26px system-ui'; ctx.textAlign = 'left';
-  ctx.fillText('UPGRADE SHOP', x + 28, y + 44);
-  ctx.fillStyle = '#ffd23e'; ctx.font = 'bold 20px system-ui'; ctx.textAlign = 'right';
-  ctx.fillText(`◆ ${G.campaign.gold} GOLD`, x + w - 28, y + 44);
-  ctx.fillStyle = TEXT; ctx.font = '13px system-ui'; ctx.textAlign = 'left';
-  ctx.fillText('Earn gold from objectives, wolf kills and ember caches. Click an item to buy. B / Esc closes.', x + 28, y + 68);
+  ctx.fillStyle = '#ffd977'; ctx.font = 'bold 30px system-ui'; ctx.textAlign = 'left';
+  ctx.fillText('SHOP — 8 UPGRADES', x + 28, y + 46);
+  ctx.fillStyle = '#ffd23e'; ctx.font = 'bold 26px system-ui'; ctx.textAlign = 'right';
+  ctx.fillText(`◆ ${G.campaign.gold} GOLD`, x + w - 28, y + 46);
+  ctx.fillStyle = TEXT; ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'left';
+  ctx.fillText('Earn gold from objectives, wolf kills and ember caches. Click an item to buy. B / Esc closes.', x + 28, y + 70);
   SHOP_ITEMS.forEach((item, i) => {
-    const rowY = y + 92 + i * 46;
+    const rowY = y + 94 + i * 47;
     const owned = G.campaign.owned[item.id];
     const afford = G.campaign.gold >= item.price;
-    ctx.fillStyle = owned ? 'rgba(90,140,80,0.25)' : afford ? 'rgba(255,217,119,0.10)' : 'rgba(255,255,255,0.04)';
-    ctx.fillRect(x + 20, rowY - 18, w - 40, 40);
-    ctx.strokeStyle = owned ? '#8be07a' : EDGE; ctx.strokeRect(x + 20, rowY - 18, w - 40, 40);
-    ctx.fillStyle = TEXT; ctx.font = 'bold 16px system-ui';
-    ctx.fillText(`${i + 1}. ${item.name}`, x + 34, rowY + 3);
-    ctx.fillStyle = MUTED; ctx.font = '12px system-ui';
-    ctx.fillText(item.desc, x + 34, rowY + 18);
-    ctx.fillStyle = owned ? '#8be07a' : afford ? '#ffd23e' : '#8a7f66'; ctx.font = 'bold 16px system-ui'; ctx.textAlign = 'right';
-    ctx.fillText(owned ? 'OWNED ✓' : `◆ ${item.price}`, x + w - 36, rowY + 5);
+    ctx.fillStyle = owned ? 'rgba(60,160,70,0.38)' : afford ? 'rgba(255,217,119,0.16)' : 'rgba(90,90,100,0.22)';
+    ctx.fillRect(x + 20, rowY - 19, w - 40, 42);
+    ctx.strokeStyle = owned ? '#8be07a' : afford ? EDGE : '#5a6274'; ctx.lineWidth = owned ? 3 : 2; ctx.strokeRect(x + 20, rowY - 19, w - 40, 42);
+    ctx.fillStyle = owned ? '#d8ffd0' : afford ? TEXT : '#9a9484'; ctx.font = 'bold 18px system-ui';
+    ctx.fillText(`${i + 1}. ${item.name}${owned ? '  ✓' : ''}`, x + 34, rowY + 3);
+    ctx.fillStyle = owned ? '#bfe8b5' : MUTED; ctx.font = 'bold 13px system-ui';
+    ctx.fillText(item.desc, x + 34, rowY + 19);
+    ctx.fillStyle = owned ? '#8be07a' : afford ? '#ffd23e' : '#ff9a7a'; ctx.font = 'bold 20px system-ui'; ctx.textAlign = 'right';
+    ctx.fillText(owned ? 'OWNED ✓' : afford ? `◆ ${item.price}` : `🔒 ◆ ${item.price}`, x + w - 36, rowY + 7);
     ctx.textAlign = 'left';
-    G.shopRows[i] = { x: x + 20, y: rowY - 18, w: w - 40, h: 40, id: item.id };
+    G.shopRows[i] = { x: x + 20, y: rowY - 19, w: w - 40, h: 42, id: item.id };
   });
-  const sy = y + 92 + SHOP_ITEMS.length * 46 + 12;
-  ctx.fillStyle = '#ffd977'; ctx.font = 'bold 14px system-ui';
+  const sy = y + 94 + SHOP_ITEMS.length * 47 + 14;
+  ctx.fillStyle = '#ffd977'; ctx.font = 'bold 16px system-ui';
   ctx.fillText(`CAMPAIGN — 14 NIGHTS · ★ ${totalStars(G)} / 42`, x + 28, sy);
   for (let d = 1; d <= 14; d++) {
     const dx = x + 28 + (d - 1) * 43, stars = G.campaign.stars[d] || 0;
