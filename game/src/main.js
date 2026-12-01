@@ -1,7 +1,7 @@
 // main.js — game loop, screens, input intents and the test hooks (window.__game).
 import { CRAFTS } from './config.js';
 import { mulberry32, hashSeed, clamp } from './random.js';
-import { generateWorld, regrowNodes } from './world.js';
+import { generateWorld, regrowNodes, tickBoars } from './world.js';
 import { createPlayer, movePlayer, tickNeeds, damagePlayer, eatBerry, drinkAtPond, cookAtFire } from './player.js';
 import { createFloaters, tickFloaters, harvestSwing } from './gather.js';
 import { craftTool, placeBuild, sleepAtBedroll, canAfford } from './build.js';
@@ -156,6 +156,7 @@ function update(dt) {
     tickNeeds(G, dt);
     tickClock(G, dt);
     tickWolves(G, dt);
+    tickBoars(G, dt);
     regrowNodes(G.world, dt);
     tickFloaters(G, dt);
     if (G.clock.isNight && G.player.hp < beforeHp) G.stats.damageThisNight += beforeHp - G.player.hp;
