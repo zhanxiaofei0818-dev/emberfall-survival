@@ -19,8 +19,8 @@ export function tickClock(G, dt) {
   const target = c.isNight ? 1 : 0;
   c.darkness += (target - c.darkness) * Math.min(1, dt * 0.8);
   // Emberfall weather: drifting ash and embers, with occasional fog banks.
-  if (c.weather.length < 90 && G.rng() < 0.5) {
-    c.weather.push({ x: G.cam.x + G.rng() * 1400 - 100, y: G.cam.y - 30, vx: -18 - G.rng() * 30, vy: 26 + G.rng() * 40, s: 1 + G.rng() * 2.4, hot: G.rng() < 0.3 });
+  if (c.weather.length < 150 && G.rng() < 0.85) {
+    c.weather.push({ x: G.cam.x + G.rng() * 1400 - 100, y: G.cam.y - 30, vx: -26 - G.rng() * 38, vy: 38 + G.rng() * 52, s: 1.2 + G.rng() * 2.6, hot: G.rng() < 0.38 });
   }
   for (const w of c.weather) { w.x += w.vx * dt; w.y += w.vy * dt; }
   c.weather = c.weather.filter(w => w.y < G.cam.y + 900);
