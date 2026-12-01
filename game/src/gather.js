@@ -6,7 +6,7 @@ import { logEvent } from './events.js';
 
 export function createFloaters() { return []; }
 export function spawnFloater(G, x, y, text, color = '#ffd977') {
-  G.floaters.push({ x, y, text, color, life: 1.15, vy: -46 });
+  G.floaters.push({ x, y, text, color, life: 1.7, vy: -40 });
 }
 export function tickFloaters(G, dt) {
   for (const f of G.floaters) { f.life -= dt; f.y += f.vy * dt; }
